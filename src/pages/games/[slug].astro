@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props;
+const { Content } = await render(game);
+const d = game.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={d.title}>
+  <a href={`${base}/`} class="text-sm text-neutral-500 hover:text-neutral-900">← All games</a>
+  <h1 class="mt-2 text-3xl font-semibold tracking-tight">{d.title}</h1>
+  <p class="text-neutral-600">{d.tagline}</p>
+  <dl class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+    <div><dt class="text-neutral-500">Players</dt><dd>{d.playersMin === d.playersMax ? d.playersMin : `${d.playersMin}–${d.playersMax}`}</dd></div>
+    <div><dt class="text-neutral-500">Length</dt><dd>{d.lengthMin}–{d.lengthMax} min</dd></div>
+    <div><dt class="text-neutral-500">Teach time</dt><dd>{d.teachMinutes} min</dd></div>
+    <div><dt class="text-neutral-500">Family</dt><dd>{d.family}</dd></div>
+  </dl>
+  <article class="prose-rules mt-6"><Content /></article>
+</Base>

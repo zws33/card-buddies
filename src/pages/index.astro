@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import GameMatrix from '../components/GameMatrix';
+import type { GameRow } from '../components/GameMatrix';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entries = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+const rows: GameRow[] = entries.map((e) => ({
+  slug: e.id,
+  href: `${base}/games/${e.id}/`,
+  title: e.data.title,
+  family: e.data.family,
+  tagline: e.data.tagline,
+  playersMin: e.data.playersMin,
+  playersMax: e.data.playersMax,
+  lengthMin: e.data.lengthMin,
+  lengthMax: e.data.lengthMax,
+  teachMinutes: e.data.teachMinutes,
+  luck: e.data.luck,
+  skill: e.data.skill,
+  partnership: e.data.partnership,
+  mood: e.data.mood,
+}));
+---
+<Base title="Games">
+  <h1 class="text-2xl font-semibold tracking-tight">Pick a game</h1>
+  <p class="mt-1 mb-6 text-neutral-600">Filter by group size and time, then open a game for rules and example hands.</p>
+  <GameMatrix client:load games={rows} />
+</Base>

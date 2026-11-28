@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-accent: #1f6f50;
+  --color-suit-red: #b42318;
+}
+
+@layer base {
+  body { @apply bg-white text-neutral-900 antialiased; }
+  .prose-rules h2 { @apply mt-8 mb-2 text-xl font-semibold; }
+  .prose-rules p, .prose-rules ul, .prose-rules ol { @apply my-3; }
+  .prose-rules ul { @apply list-disc pl-6; }
+  .prose-rules ol { @apply list-decimal pl-6; }
+  .prose-rules table { @apply my-4 w-full text-sm; }
+  .prose-rules th, .prose-rules td { @apply border-b border-neutral-200 px-2 py-1 text-left; }
+}
