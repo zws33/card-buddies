@@ -14,18 +14,18 @@ export interface FannedHandProps {
 export function FannedHand({ cards }: FannedHandProps) {
   const total: number = cards.length;
   return (
-    <div class="cb-layout cb-layout--fan" aria-label="Fanned hand">
+    // The component publishes each card's place in the fan; CSS turns that into pixels
+    // using a step sized against the container, so the fan reflows without hydrating.
+    <div class="cb-layout cb-layout--fan" aria-label="Fanned hand" style={`--cb-fan-n:${total}`}>
       {cards.map((card, index) => {
+        const seat: number = index - (total - 1) / 2;
         const pivot: number = total <= 1 ? 0 : index / (total - 1) - 0.5;
-        const rotate: number = pivot * 28;
-        const offset: number = pivot * 128;
-        const raise: number = Math.abs(pivot) * 14;
 
         return (
           <div
             key={`${card.rank}-${card.suit ?? 'joker'}-${index}`}
             class="cb-layout__fan-item"
-            style={{ transform: `translateX(${offset}px) translateY(${raise}px) rotate(${rotate}deg)` }}
+            style={`--cb-fan-seat:${seat};--cb-fan-pivot:${pivot};--cb-fan-lift:${Math.abs(pivot)}`}
           >
             <Card rank={card.rank} suit={card.suit} state={card.state} />
           </div>
