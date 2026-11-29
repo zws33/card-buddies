@@ -20,7 +20,11 @@ Node 22.23.4 or newer.
 
 - `src/content/games/*.md`: one file per game. Frontmatter drives the matrix; the body holds rules and examples. Schema is in `src/content.config.ts`.
 - `src/components/GameMatrix.tsx`: Preact island for the filterable matrix on the landing page.
+- `src/components/cards/Card.tsx`: custom SVG playing card component (`rank`, `suit`, `state`) with accessibility labels and card-state markers.
+- `src/components/cards/CardLayouts.tsx`: gameplay layouts (fanned hand, trick by seat, meld row, discard/draw piles, community board).
+- `src/lib/cards.ts`: strict `CardCode` parser/validator (`KS`, `10H`, `JD`, `JOKER`) and card-label helpers.
 - `src/pages/index.astro`: landing page. `src/pages/games/[slug].astro`: game pages.
+- `src/pages/dev/cards/index.astro`: temporary visual showcase at `/card-buddies/dev/cards/`.
 - `.github/workflows/deploy.yml`: builds and deploys to GitHub Pages on push to `main`.
 
 ## Deploying
