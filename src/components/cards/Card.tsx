@@ -33,13 +33,22 @@ const suitColor = (suit: CardSuit): string =>
 const renderSuitPath = (suit: CardSuit): string => {
   switch (suit) {
     case 'S':
-      return 'M12 2C9 6 4.6 9.8 4.6 14.3A7.4 7.4 0 0 0 12 21.7A7.4 7.4 0 0 0 19.4 14.3C19.4 9.8 15 6 12 2ZM9.3 21.2H14.7L16.5 24H7.5L9.3 21.2Z';
+      // One closed outline: apex, out to the shoulders at y=14.6, around the lobes, then
+      // concave into the stem. The stem is part of the outline, not a separate subpath,
+      // so the lobe bottoms and the foot stay joined at every size.
+      return 'M12 1.2C12.9 5.6 21.1 10.2 21.1 14.6C21.1 20.2 14.4 19.2 14.4 19.8C14.4 21.8 15.7 22.4 16 22.9L8 22.9C8.3 22.4 9.6 21.8 9.6 19.8C9.6 19.2 2.9 20.2 2.9 14.6C2.9 10.2 11.1 5.6 12 1.2Z';
     case 'H':
-      return 'M12 22L4.7 14.8A5.3 5.3 0 0 1 12 7.1A5.3 5.3 0 0 1 19.3 14.8L12 22Z';
+      // Round lobes crowning at y=1.7, a V cleft at (12, 6.3), and concave flanks
+      // sweeping to the tip. Straight flanks would read as a cone, not a heart.
+      return 'M12 22.7C10.1 19.6 2.9 15.5 2.9 10.4C2.9 5.9 4.7 1.7 8.3 1.7C10.3 1.7 11 3.5 12 6.3C13 3.5 13.7 1.7 15.7 1.7C19.3 1.7 21.1 5.9 21.1 10.4C21.1 15.5 13.9 19.6 12 22.7Z';
     case 'D':
-      return 'M12 2L20 12L12 22L4 12L12 2Z';
+      // Rhombus at a 0.69 width/height ratio with edges bowed out 0.45 units; dead-straight
+      // edges at 0.8 read as a kite next to the other three pips.
+      return 'M12 1.2C14.8 4.6 17.3 8.2 19.4 12C17.3 15.8 14.8 19.4 12 22.8C9.2 19.4 6.7 15.8 4.6 12C6.7 8.2 9.2 4.6 12 1.2Z';
     case 'C':
-      return 'M12 9.1A4.1 4.1 0 1 1 12 0.9A4.1 4.1 0 0 1 12 9.1ZM7.1 13A4.2 4.2 0 1 1 7.1 4.6A4.2 4.2 0 0 1 7.1 13ZM16.9 13A4.2 4.2 0 1 1 16.9 4.6A4.2 4.2 0 0 1 16.9 13ZM10.8 11.8H13.2V18L16.3 23H7.7L10.8 18V11.8Z';
+      // Three r=5 lobes on a r=4.8 triangle: lobe centers sit inside each other's radius,
+      // so the union has no gap at the center. All subpaths wind clockwise for nonzero fill.
+      return 'M7 6.2A5 5 0 0 1 17 6.2A5 5 0 0 1 7 6.2ZM2.84 13.4A5 5 0 0 1 12.84 13.4A5 5 0 0 1 2.84 13.4ZM11.16 13.4A5 5 0 0 1 21.16 13.4A5 5 0 0 1 11.16 13.4ZM12 10C12 16.3 13.3 20 15.9 22.6L8.1 22.6C10.7 20 12 16.3 12 10Z';
   }
 };
 
