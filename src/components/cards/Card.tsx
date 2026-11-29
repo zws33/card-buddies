@@ -33,22 +33,24 @@ const suitColor = (suit: CardSuit): string =>
 const renderSuitPath = (suit: CardSuit): string => {
   switch (suit) {
     case 'S':
-      // One closed outline: apex, out to the shoulders at y=14.6, around the lobes, then
-      // concave into the stem. The stem is part of the outline, not a separate subpath,
-      // so the lobe bottoms and the foot stay joined at every size.
-      return 'M12 1.2C12.9 5.6 21.1 10.2 21.1 14.6C21.1 20.2 14.4 19.2 14.4 19.8C14.4 21.8 15.7 22.4 16 22.9L8 22.9C8.3 22.4 9.6 21.8 9.6 19.8C9.6 19.2 2.9 20.2 2.9 14.6C2.9 10.2 11.1 5.6 12 1.2Z';
+      // Fitted to a reference pip set: W/H 0.98, shoulders at 65% of height, lobes
+      // hanging to 83% beside a narrow stem. The stem is a second subpath that meets
+      // the body above the notch, so notches open between lobe and stem below it.
+      return 'M12 1.48C13.4 5.6 22.24 9 22.24 13.68C22.24 17.68 18.6 18.95 16.2 18.95C15.1 18.95 15 18.3 12 17.3C9 18.3 8.9 18.95 7.8 18.95C5.4 18.95 1.76 17.68 1.76 13.68C1.76 9 10.6 5.6 12 1.48ZM12 13.5C13.4 15.2 13.02 17.2 13.02 18.6C13.02 19.6 14.5 21.92 15.5 22.52L8.5 22.52C9.5 21.92 10.98 19.6 10.98 18.6C10.98 17.2 10.6 15.2 12 13.5Z';
     case 'H':
-      // Round lobes crowning at y=1.7, a V cleft at (12, 6.3), and concave flanks
-      // sweeping to the tip. Straight flanks would read as a cone, not a heart.
-      return 'M12 22.7C10.1 19.6 2.9 15.5 2.9 10.4C2.9 5.9 4.7 1.7 8.3 1.7C10.3 1.7 11 3.5 12 6.3C13 3.5 13.7 1.7 15.7 1.7C19.3 1.7 21.1 5.9 21.1 10.4C21.1 15.5 13.9 19.6 12 22.7Z';
+      // W/H 1.09: two r=5.24 lobe circles centred at (7.36, 8.21) and (16.64, 8.21),
+      // meeting in a cleft at their upper intersection (12, 5.78), then convex flanks
+      // to a 56-degree tip.
+      return 'M12 21.03C10.12 17.5 2.12 15.2 2.12 8.21C2.12 5.31 4.47 2.97 7.36 2.97C9.31 2.97 11.1 4.05 12 5.78C12.9 4.05 14.69 2.97 16.64 2.97C19.53 2.97 21.88 5.31 21.88 8.21C21.88 15.2 13.88 17.5 12 21.03Z';
     case 'D':
-      // Rhombus at a 0.69 width/height ratio with edges bowed out 0.45 units; dead-straight
-      // edges at 0.8 read as a kite next to the other three pips.
-      return 'M12 1.2C14.8 4.6 17.3 8.2 19.4 12C17.3 15.8 14.8 19.4 12 22.8C9.2 19.4 6.7 15.8 4.6 12C6.7 8.2 9.2 4.6 12 1.2Z';
+      // W/H 0.74 with edges bowed inward 0.55 units, which sharpens all four points.
+      // The reference pip measures consistently inside a straight-edged rhombus.
+      return 'M12 1.2C14.22 5.13 16.88 8.73 19.98 12C16.88 15.27 14.22 18.87 12 22.8C9.78 18.87 7.12 15.27 4.02 12C7.12 8.73 9.78 5.13 12 1.2Z';
     case 'C':
-      // Three r=5 lobes on a r=4.8 triangle: lobe centers sit inside each other's radius,
-      // so the union has no gap at the center. All subpaths wind clockwise for nonzero fill.
-      return 'M7 6.2A5 5 0 0 1 17 6.2A5 5 0 0 1 7 6.2ZM2.84 13.4A5 5 0 0 1 12.84 13.4A5 5 0 0 1 2.84 13.4ZM11.16 13.4A5 5 0 0 1 21.16 13.4A5 5 0 0 1 11.16 13.4ZM12 10C12 16.3 13.3 20 15.9 22.6L8.1 22.6C10.7 20 12 16.3 12 10Z';
+      // W/H 1.05: a r=4.84 lobe at (12, 7) over r=4.96 lobes at (6.68, 14.68) and
+      // (17.32, 14.68). The lower pair does not quite meet, so the stem subpath runs up
+      // to y=8.5 to bridge the centre; all subpaths wind clockwise for nonzero fill.
+      return 'M7.16 7A4.84 4.84 0 0 1 16.84 7A4.84 4.84 0 0 1 7.16 7ZM1.72 14.68A4.96 4.96 0 0 1 11.64 14.68A4.96 4.96 0 0 1 1.72 14.68ZM12.36 14.68A4.96 4.96 0 0 1 22.28 14.68A4.96 4.96 0 0 1 12.36 14.68ZM12 8.5C14.3 10.6 13.9 14.8 12.81 18.2C12.81 19.7 13.88 21.23 15.08 21.83L8.92 21.83C10.12 21.23 11.19 19.7 11.19 18.2C10.1 14.8 9.7 10.6 12 8.5Z';
   }
 };
 
