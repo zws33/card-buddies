@@ -13,6 +13,13 @@
 }
 
 @layer base {
+  :root {
+    /* Single source of truth for pip size; every layout derives its spacing from it,
+       so cards and the gaps between them shrink together on small viewports. */
+    --cb-card-w: clamp(4.5rem, 15vw, 7rem);
+    --cb-card-h: calc(var(--cb-card-w) * 1.4); /* card art is 180x252 */
+  }
+
   body { @apply bg-white text-neutral-900 antialiased; }
   .prose-rules h2 { @apply mt-8 mb-2 text-xl font-semibold; }
   .prose-rules p, .prose-rules ul, .prose-rules ol { @apply my-3; }
@@ -24,7 +31,8 @@
 
 @layer components {
   .cb-card {
-    @apply relative w-[7rem] shrink-0 transition-[transform,opacity,filter] duration-200 ease-out;
+    width: var(--cb-card-w);
+    @apply relative shrink-0 transition-[transform,opacity,filter] duration-200 ease-out;
   }
 
   .cb-card__svg {
@@ -89,15 +97,32 @@
   }
 
   .cb-layout--fan {
-    @apply flex h-[15.5rem] items-end justify-center overflow-hidden md:h-[17rem];
+    container-type: inline-size;
+    --cb-fan-n: 1;
+    /* Step between cards, capped so the fan always fits: the room left over after the
+       outermost card (1.35x its width once rotated 14deg) is split between the gaps. */
+    --cb-fan-step: min(
+      var(--cb-card-w) * 0.93,
+      max(0px, 100cqw - var(--cb-card-w) * 1.35) / max(var(--cb-fan-n) - 1, 1)
+    );
+    height: calc(var(--cb-card-h) + 5rem);
+    @apply flex items-end justify-center overflow-hidden;
   }
 
+  /* Zero flow width stacks every card on the container's centre line; the transform
+     alone places it, so spacing is one value rather than margins plus offsets. */
   .cb-layout__fan-item {
-    @apply -mx-5 md:-mx-4;
+    margin-inline: calc(var(--cb-card-w) / -2);
+    transform:
+      translateX(calc(var(--cb-fan-seat, 0) * var(--cb-fan-step)))
+      translateY(calc(var(--cb-fan-lift, 0) * var(--cb-card-w) * 0.125))
+      rotate(calc(var(--cb-fan-pivot, 0) * 28deg));
   }
 
   .cb-layout--trick {
-    @apply mx-auto h-[24rem] max-w-[26rem];
+    height: calc(var(--cb-card-h) * 2 + 4.5rem);
+    max-width: calc(var(--cb-card-w) * 3 + 3rem);
+    @apply mx-auto;
   }
 
   .cb-layout__seat {
@@ -133,11 +158,12 @@
   }
 
   .cb-layout__pile {
-    @apply relative flex min-w-[8rem] flex-col items-start;
+    min-width: calc(var(--cb-card-w) + 1rem);
+    @apply relative flex flex-col items-start;
   }
 
   .cb-layout__pile--discard {
-    @apply min-h-[11rem];
+    min-height: calc(var(--cb-card-h) + 1.2rem);
   }
 
   .cb-layout__pile-card {
@@ -145,8 +171,13 @@
   }
 
   .cb-layout__pile-label {
-    margin-top: 8.4rem;
-    @apply text-xs font-medium uppercase tracking-wide text-neutral-500;
+    @apply mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500;
+  }
+
+  /* Discard cards are absolutely positioned, so the label has no flow height to clear
+     and must reserve the stack's own height plus its 4px per-card offset. */
+  .cb-layout__pile--discard .cb-layout__pile-label {
+    margin-top: calc(var(--cb-card-h) + 0.75rem);
   }
 
   .cb-layout__pile-badge {
