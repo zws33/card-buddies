@@ -1,21 +1,9 @@
 import { useMemo, useState } from 'preact/hooks';
+import GameCardList from './GameCardList';
+import GameTable from './GameTable';
+import type { GameRow } from './gameRow';
 
-export interface GameRow {
-  slug: string;
-  href: string;
-  title: string;
-  family: string;
-  tagline: string;
-  playersMin: number;
-  playersMax: number;
-  lengthMin: number;
-  lengthMax: number;
-  teachMinutes: number;
-  luck: number;
-  skill: number;
-  partnership: boolean;
-  mood: string[];
-}
+export type { GameRow };
 
 type LengthBucket = 'any' | 'short' | 'medium' | 'long';
 
@@ -24,9 +12,6 @@ const bucketMatches = (g: GameRow, b: LengthBucket): boolean =>
   (b === 'short' && g.lengthMin <= 30) ||
   (b === 'medium' && g.lengthMin <= 60 && g.lengthMax >= 30) ||
   (b === 'long' && g.lengthMax >= 60);
-
-const fmtRange = (min: number, max: number): string =>
-  min === max ? `${min}` : `${min}–${max}`;
 
 export default function GameMatrix({ games }: { games: GameRow[] }) {
   const [players, setPlayers] = useState<number | null>(null);
@@ -83,67 +68,10 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
         <p role="status" aria-live="polite" class="col-span-2 text-neutral-500 sm:col-span-1 sm:ml-auto">{visible.length} of {games.length} games</p>
       </div>
 
-      <ul class="flex flex-col gap-3 sm:hidden">
-        {visible.map((g) => (
-          <li class="rounded-lg border border-neutral-200 bg-white">
-            <a href={g.href} class="block min-h-11 rounded-t-lg px-4 pb-2 pt-3 active:bg-neutral-100">
-              <span class="text-base font-medium text-accent">{g.title}</span>
-              <span class="mt-0.5 block text-sm text-neutral-500">{g.tagline}</span>
-            </a>
-            <dl class="grid grid-cols-2 gap-x-4 gap-y-2 px-4 pb-3 text-sm">
-              <div>
-                <dt class="text-neutral-500">Players</dt>
-                <dd>{fmtRange(g.playersMin, g.playersMax)}{g.partnership ? ' · teams' : ''}</dd>
-              </div>
-              <div>
-                <dt class="text-neutral-500">Length</dt>
-                <dd>{fmtRange(g.lengthMin, g.lengthMax)} min</dd>
-              </div>
-              <div>
-                <dt class="text-neutral-500">Luck</dt>
-                <dd>{g.luck}/5</dd>
-              </div>
-              <div>
-                <dt class="text-neutral-500">Skill</dt>
-                <dd>{g.skill}/5</dd>
-              </div>
-              <div class="col-span-2">
-                <dt class="text-neutral-500">Mood</dt>
-                <dd class="text-neutral-700">{g.mood.join(', ')}</dd>
-              </div>
-            </dl>
-          </li>
-        ))}
-      </ul>
+      <GameCardList games={visible} />
 
       <div class="overflow-x-auto">
-        <table class="hidden w-full min-w-[40rem] sm:table text-left text-sm">
-          <thead class="border-b border-neutral-300 text-neutral-600">
-            <tr>
-              <th class="py-2 pr-3 font-medium">Game</th>
-              <th class="py-2 pr-3 font-medium">Players</th>
-              <th class="py-2 pr-3 font-medium">Length</th>
-              <th class="py-2 pr-3 font-medium">Luck</th>
-              <th class="py-2 pr-3 font-medium">Skill</th>
-              <th class="py-2 font-medium">Mood</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visible.map((g) => (
-              <tr class="border-b border-neutral-100 align-top">
-                <td class="py-3 pr-3">
-                  <a href={g.href} class="font-medium text-accent hover:underline">{g.title}</a>
-                  <div class="text-neutral-500">{g.tagline}</div>
-                </td>
-                <td class="py-3 pr-3">{fmtRange(g.playersMin, g.playersMax)}{g.partnership ? ' · teams' : ''}</td>
-                <td class="py-3 pr-3">{fmtRange(g.lengthMin, g.lengthMax)} min</td>
-                <td class="py-3 pr-3">{g.luck}/5</td>
-                <td class="py-3 pr-3">{g.skill}/5</td>
-                <td class="py-3 text-neutral-600">{g.mood.join(', ')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <GameTable games={visible} />
         {visible.length === 0 && (
           <div class="py-6">
             <p class="text-neutral-500">No games match. Try loosening a filter.</p>
