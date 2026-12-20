@@ -32,6 +32,12 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
   const [players, setPlayers] = useState<number | null>(null);
   const [length, setLength] = useState<LengthBucket>('any');
 
+  const playerOptions = useMemo(() => {
+    const lo = Math.min(...games.map((g) => g.playersMin));
+    const hi = Math.max(...games.map((g) => g.playersMax));
+    return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+  }, [games]);
+
   const visible = useMemo(
     () =>
       games.filter(
@@ -44,11 +50,11 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
 
   return (
     <section>
-      <div class="mb-4 flex flex-wrap items-end gap-4 text-sm">
+      <div class="mb-4 grid grid-cols-2 gap-3 text-sm sm:flex sm:flex-wrap sm:items-end sm:gap-4">
         <label class="flex flex-col gap-1">
           <span class="text-neutral-600">Players</span>
           <select
-            class="rounded border border-neutral-300 px-2 py-1"
+            class="min-h-11 w-full rounded-md border border-neutral-300 bg-white px-3 text-base sm:w-auto sm:text-sm"
             value={players ?? ''}
             onChange={(e) => {
               const v = (e.currentTarget as HTMLSelectElement).value;
@@ -56,7 +62,7 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
             }}
           >
             <option value="">Any</option>
-            {[2, 3, 4, 5, 6, 7, 8].map((n) => (
+            {playerOptions.map((n) => (
               <option value={n}>{n}</option>
             ))}
           </select>
@@ -64,7 +70,7 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
         <label class="flex flex-col gap-1">
           <span class="text-neutral-600">Length</span>
           <select
-            class="rounded border border-neutral-300 px-2 py-1"
+            class="min-h-11 w-full rounded-md border border-neutral-300 bg-white px-3 text-base sm:w-auto sm:text-sm"
             value={length}
             onChange={(e) => setLength((e.currentTarget as HTMLSelectElement).value as LengthBucket)}
           >
@@ -74,7 +80,7 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
             <option value="long">Long (60+ min)</option>
           </select>
         </label>
-        <p class="ml-auto text-neutral-500">{visible.length} of {games.length} games</p>
+        <p role="status" aria-live="polite" class="col-span-2 text-neutral-500 sm:col-span-1 sm:ml-auto">{visible.length} of {games.length} games</p>
       </div>
 
       <div class="overflow-x-auto">
@@ -105,7 +111,21 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
             ))}
           </tbody>
         </table>
-        {visible.length === 0 && <p class="py-6 text-neutral-500">No games match. Try loosening a filter.</p>}
+        {visible.length === 0 && (
+          <div class="py-6">
+            <p class="text-neutral-500">No games match. Try loosening a filter.</p>
+            <button
+              type="button"
+              class="mt-3 min-h-11 rounded-md border border-neutral-300 bg-white px-4 text-sm font-medium active:bg-neutral-100"
+              onClick={() => {
+                setPlayers(null);
+                setLength('any');
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

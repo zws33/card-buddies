@@ -20,6 +20,7 @@
     --cb-card-h: calc(var(--cb-card-w) * 1.4); /* card art is 180x252 */
   }
 
+  a, select, button { @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent; }
   body { @apply bg-white text-neutral-900 antialiased; }
   .prose-rules h2 { @apply mt-8 mb-2 text-xl font-semibold; }
   .prose-rules p, .prose-rules ul, .prose-rules ol { @apply my-3; }
