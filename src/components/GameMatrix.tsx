@@ -111,7 +111,21 @@ export default function GameMatrix({ games }: { games: GameRow[] }) {
             ))}
           </tbody>
         </table>
-        {visible.length === 0 && <p class="py-6 text-neutral-500">No games match. Try loosening a filter.</p>}
+        {visible.length === 0 && (
+          <div class="py-6">
+            <p class="text-neutral-500">No games match. Try loosening a filter.</p>
+            <button
+              type="button"
+              class="mt-3 min-h-11 rounded-md border border-neutral-300 bg-white px-4 text-sm font-medium active:bg-neutral-100"
+              onClick={() => {
+                setPlayers(null);
+                setLength('any');
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
