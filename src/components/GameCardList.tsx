@@ -3,14 +3,24 @@ import { fmtRange, type GameItem } from './gameItem';
 
 export default function GameCardList({ games }: { games: GameItem[] }) {
   return (
-    <ul class="flex flex-col gap-3 sm:hidden">
+    <ul
+      role="list"
+      class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3 sm:hidden"
+    >
       {games.map((g) => (
-        <li class="rounded-lg border border-neutral-200 bg-white">
-          <a href={g.href} class="block min-h-11 rounded-t-lg px-4 pb-2 pt-3 active:bg-neutral-100">
-            <span class="text-base font-medium text-accent">{g.title}</span>
-            <span class="mt-0.5 block text-sm text-neutral-500">{g.tagline}</span>
-          </a>
-          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 px-4 pb-3 text-sm">
+        <li class="@container relative flex flex-col gap-3 rounded-lg border border-neutral-200 bg-white p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent has-[a:active]:bg-neutral-100">
+          <div>
+            <h3 class="text-base font-medium">
+              <a
+                href={g.href}
+                class="text-accent after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+              >
+                {g.title}
+              </a>
+            </h3>
+            <p class="mt-0.5 text-sm text-neutral-500">{g.tagline}</p>
+          </div>
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm @md:grid-cols-4">
             <div>
               <dt class="text-neutral-500">Players</dt>
               <dd>{fmtRange(g.playersMin, g.playersMax)}{g.partnership ? ' · teams' : ''}</dd>
@@ -27,12 +37,14 @@ export default function GameCardList({ games }: { games: GameItem[] }) {
               <dt class="text-neutral-500">Skill</dt>
               <dd>{g.skill}/5</dd>
             </div>
-            <div class="col-span-2 flex flex-wrap gap-1.5">
-              {g.mood.map((tag) => (
-                <Pill>{tag}</Pill>
-              ))}
-            </div>
           </dl>
+          <ul role="list" aria-label="Moods" class="flex flex-wrap gap-1.5">
+            {g.mood.map((tag) => (
+              <li>
+                <Pill>{tag}</Pill>
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ul>
