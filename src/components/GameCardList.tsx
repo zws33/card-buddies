@@ -1,6 +1,6 @@
-import { fmtRange, type GameRow } from './gameRow';
+import { fmtRange, type GameItem } from './gameItem';
 
-export default function GameCardList({ games }: { games: GameRow[] }) {
+export default function GameCardList({ games }: { games: GameItem[] }) {
   return (
     <ul class="flex flex-col gap-3 sm:hidden">
       {games.map((g) => (

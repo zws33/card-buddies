@@ -2,11 +2,11 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import GameMatrix from '../components/GameMatrix';
-import type { GameRow } from '../components/GameMatrix';
+import type { GameItem } from '../components/gameItem';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entries = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
-const rows: GameRow[] = entries.map((e) => ({
+const items: GameItem[] = entries.map((e) => ({
   slug: e.id,
   href: `${base}/games/${e.id}/`,
   title: e.data.title,
@@ -26,5 +26,5 @@ const rows: GameRow[] = entries.map((e) => ({
 <Base title="Games">
   <h1 class="text-2xl font-semibold tracking-tight">Pick a game</h1>
   <p class="mt-1 mb-6 text-neutral-600">Filter by group size and time, then open a game for rules and example hands.</p>
-  <GameMatrix client:load games={rows} />
+  <GameMatrix client:load games={items} />
 </Base>

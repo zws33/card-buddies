@@ -1,4 +1,4 @@
-export interface GameRow {
+export interface GameItem {
   slug: string;
   href: string;
   title: string;

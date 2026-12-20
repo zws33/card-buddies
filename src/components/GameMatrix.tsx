@@ -1,19 +1,17 @@
 import { useMemo, useState } from 'preact/hooks';
 import GameCardList from './GameCardList';
 import GameTable from './GameTable';
-import type { GameRow } from './gameRow';
-
-export type { GameRow };
+import type { GameItem } from './gameItem';
 
 type LengthBucket = 'any' | 'short' | 'medium' | 'long';
 
-const bucketMatches = (g: GameRow, b: LengthBucket): boolean =>
+const bucketMatches = (g: GameItem, b: LengthBucket): boolean =>
   b === 'any' ||
   (b === 'short' && g.lengthMin <= 30) ||
   (b === 'medium' && g.lengthMin <= 60 && g.lengthMax >= 30) ||
   (b === 'long' && g.lengthMax >= 60);
 
-export default function GameMatrix({ games }: { games: GameRow[] }) {
+export default function GameMatrix({ games }: { games: GameItem[] }) {
   const [players, setPlayers] = useState<number | null>(null);
   const [length, setLength] = useState<LengthBucket>('any');
 

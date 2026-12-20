@@ -1,6 +1,6 @@
-import { fmtRange, type GameRow } from './gameRow';
+import { fmtRange, type GameItem } from './gameItem';
 
-export default function GameTable({ games }: { games: GameRow[] }) {
+export default function GameTable({ games }: { games: GameItem[] }) {
   return (
     <table class="hidden w-full min-w-[40rem] sm:table text-left text-sm">
       <thead class="border-b border-neutral-300 text-neutral-600">
