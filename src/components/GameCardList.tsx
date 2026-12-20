@@ -1,3 +1,4 @@
+import Pill from './Pill';
 import { fmtRange, type GameItem } from './gameItem';
 
 export default function GameCardList({ games }: { games: GameItem[] }) {
@@ -26,11 +27,12 @@ export default function GameCardList({ games }: { games: GameItem[] }) {
               <dt class="text-neutral-500">Skill</dt>
               <dd>{g.skill}/5</dd>
             </div>
-            <div class="col-span-2">
-              <dt class="text-neutral-500">Mood</dt>
-              <dd class="text-neutral-700">{g.mood.join(', ')}</dd>
-            </div>
           </dl>
+          <footer class="flex flex-wrap gap-1.5 border-t border-neutral-100 px-4 py-2.5">
+            {g.mood.map((tag) => (
+              <Pill>{tag}</Pill>
+            ))}
+          </footer>
         </li>
       ))}
     </ul>
