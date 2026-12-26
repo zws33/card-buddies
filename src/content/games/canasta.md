@@ -1,6 +1,6 @@
 ---
 title: "Canasta"
-order: 10
+order: 11
 family: Rummy
 tagline: "Advanced partnership rummy"
 playersMin: 4
