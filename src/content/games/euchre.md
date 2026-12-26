@@ -13,7 +13,7 @@ skill: 4
 memory: 3
 talk: 4
 partnership: true
-mood: ["team", "fast"]
+mood: ["banter", "relaxed"]
 ---
 
 **Goal:** Win the majority of the 5 tricks in each hand, if your team called trump. First team to 10 points wins.

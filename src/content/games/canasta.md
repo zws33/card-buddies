@@ -13,7 +13,7 @@ skill: 5
 memory: 4
 talk: 4
 partnership: true
-mood: ["tactical", "long"]
+mood: ["thinky", "banter"]
 ---
 
 **Goal:** Score points by building melds of 7+ cards of the same rank, called canastas, and by going out. First team to 5000 wins.

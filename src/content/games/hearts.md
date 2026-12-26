@@ -13,7 +13,7 @@ skill: 4
 memory: 4
 talk: 2
 partnership: false
-mood: ["quiet", "sneaky"]
+mood: ["thinky", "cutthroat"]
 ---
 
 **Goal:** End with the lowest score. You get points for hearts and for one bad spade.

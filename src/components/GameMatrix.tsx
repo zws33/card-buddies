@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import GameCardList from './GameCardList';
 import GameTable from './GameTable';
-import type { GameItem } from './gameItem';
+import { MOODS, MOOD_HINTS, type GameItem, type Mood } from './gameItem';
 
 type LengthBucket = 'any' | 'short' | 'medium' | 'long';
 
@@ -14,6 +14,10 @@ const bucketMatches = (g: GameItem, b: LengthBucket): boolean =>
 export default function GameMatrix({ games }: { games: GameItem[] }) {
   const [players, setPlayers] = useState<number | null>(null);
   const [length, setLength] = useState<LengthBucket>('any');
+  const [moods, setMoods] = useState<Mood[]>([]);
+
+  const toggleMood = (m: Mood) =>
+    setMoods((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]));
 
   const playerOptions = useMemo(() => {
     const lo = Math.min(...games.map((g) => g.playersMin));
@@ -26,9 +30,10 @@ export default function GameMatrix({ games }: { games: GameItem[] }) {
       games.filter(
         (g) =>
           (players === null || (players >= g.playersMin && players <= g.playersMax)) &&
-          bucketMatches(g, length),
+          bucketMatches(g, length) &&
+          (moods.length === 0 || g.mood.some((m) => moods.includes(m))),
       ),
-    [games, players, length],
+    [games, players, length, moods],
   );
 
   return (
@@ -63,6 +68,29 @@ export default function GameMatrix({ games }: { games: GameItem[] }) {
             <option value="long">Long (60+ min)</option>
           </select>
         </label>
+        <fieldset class="col-span-2 sm:basis-full">
+          <legend class="mb-1 text-neutral-600">Mood (any of)</legend>
+          <div class="flex flex-wrap gap-2">
+            {MOODS.map((m) => {
+              const on = moods.includes(m);
+              return (
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  title={MOOD_HINTS[m]}
+                  class={`min-h-11 rounded-full border px-4 text-sm font-medium ${
+                    on
+                      ? 'border-neutral-900 bg-neutral-900 text-white'
+                      : 'border-neutral-300 bg-white active:bg-neutral-100'
+                  }`}
+                  onClick={() => toggleMood(m)}
+                >
+                  {m}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
         <p role="status" aria-live="polite" class="col-span-2 text-neutral-500 sm:col-span-1 sm:ml-auto">{visible.length} of {games.length} games</p>
       </div>
 
@@ -79,6 +107,7 @@ export default function GameMatrix({ games }: { games: GameItem[] }) {
               onClick={() => {
                 setPlayers(null);
                 setLength('any');
+                setMoods([]);
               }}
             >
               Clear filters

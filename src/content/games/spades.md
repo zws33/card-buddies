@@ -13,7 +13,7 @@ skill: 4
 memory: 3
 talk: 4
 partnership: true
-mood: ["team", "banter"]
+mood: ["banter", "thinky"]
 ---
 
 **Goal:** Take at least as many tricks as your team bid. Your team's score is built from hand to hand until you hit the target (usually 500).
