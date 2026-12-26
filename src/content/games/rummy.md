@@ -1,6 +1,6 @@
 ---
 title: "Rummy (Basic)"
-order: 7
+order: 8
 family: Rummy
 tagline: "Familiar, relaxed melding"
 playersMin: 2

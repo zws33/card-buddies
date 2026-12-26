@@ -1,6 +1,6 @@
 ---
 title: "Texas Hold'em"
-order: 6
+order: 7
 family: Betting
 tagline: "Bluffing and reading people"
 playersMin: 3

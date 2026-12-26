@@ -1,6 +1,6 @@
 ---
 title: "Rummy 500"
-order: 9
+order: 10
 family: Rummy
 tagline: "Rummy where every meld scores"
 playersMin: 2

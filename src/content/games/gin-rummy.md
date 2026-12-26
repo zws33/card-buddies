@@ -1,6 +1,6 @@
 ---
 title: "Gin Rummy"
-order: 8
+order: 9
 family: Rummy
 tagline: "Calm two-player duel"
 playersMin: 2
