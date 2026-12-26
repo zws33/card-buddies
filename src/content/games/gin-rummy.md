@@ -13,7 +13,7 @@ skill: 3
 memory: 3
 talk: 1
 partnership: false
-mood: ["calm", "duel"]
+mood: ["relaxed", "thinky"]
 ---
 
 **Goal:** Form your cards into melds and leave as little unmatched value ("deadwood") as possible.

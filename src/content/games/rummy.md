@@ -13,7 +13,7 @@ skill: 2
 memory: 2
 talk: 3
 partnership: false
-mood: ["relaxed", "chatty"]
+mood: ["relaxed"]
 ---
 
 **Goal:** Be the first to get rid of all your cards by forming melds and laying off. Score the value of everyone else's leftover cards.

@@ -13,7 +13,7 @@ skill: 4
 memory: 4
 talk: 3
 partnership: true
-mood: ["team", "banter"]
+mood: ["banter", "tense"]
 ---
 
 **Goal:** Be the first team to reach 21 points. Each hand has four points on offer, and the team that wins the bid must collect at least as many as it bid. This is the partnership version of Auction Pitch, also called Setback.

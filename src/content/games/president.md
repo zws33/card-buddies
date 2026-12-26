@@ -13,7 +13,7 @@ skill: 3
 memory: 2
 talk: 4
 partnership: false
-mood: ["social", "fast"]
+mood: ["rowdy", "banter"]
 ---
 
 **Goal:** Empty your hand first. First out is President. Last out is Scum.
