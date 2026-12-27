@@ -13,7 +13,7 @@ skill: 2
 memory: 1
 talk: 5
 partnership: false
-mood: ["rowdy", "silly"]
+mood: ["rowdy"]
 ---
 
 **Goal:** Be the first to get rid of all your cards.

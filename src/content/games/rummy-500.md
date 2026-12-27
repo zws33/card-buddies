@@ -13,7 +13,7 @@ skill: 3
 memory: 2
 talk: 3
 partnership: false
-mood: ["tactical", "chatty"]
+mood: ["cutthroat"]
 ---
 
 **Goal:** Score points for the cards you meld, and avoid getting caught with cards in your hand when someone goes out. First player to 500 wins.

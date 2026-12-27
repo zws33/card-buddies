@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+import { MOODS } from './components/gameItem';
+
 const rating = z.number().int().min(1).max(5);
 
 const games = defineCollection({
@@ -21,7 +23,7 @@ const games = defineCollection({
     memory: rating,
     talk: rating,
     partnership: z.boolean().default(false),
-    mood: z.array(z.string()),
+    mood: z.array(z.enum(MOODS)).min(1).max(2),
   }),
 });
 

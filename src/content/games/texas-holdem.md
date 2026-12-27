@@ -13,7 +13,7 @@ skill: 5
 memory: 3
 talk: 4
 partnership: false
-mood: ["tense", "theatrical"]
+mood: ["tense", "thinky"]
 ---
 
 **Goal:** Win chips by having the best five-card hand at showdown, or by making everyone else fold.
